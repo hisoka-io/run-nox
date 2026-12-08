@@ -31,7 +31,7 @@ mixnet.
 | `HowlPaymentAdapter` | `0xfC874B702F8D59B60B35582855505F4f60cE766D` |
 | SOKA (staking and fee asset, 18 decimals) | `0x0F69cf1c9F4FF72471701036dd789c934458e630` |
 | `chain_start_block` | `312414608` |
-| Nox image | `ghcr.io/hisoka-io/nox@sha256:8e6933386e828e70b390cc4d03331e6a8021e5d9579238a53f30b248f8467546` (`0.4.0-rc.14`) |
+| Nox image | `ghcr.io/hisoka-io/nox@sha256:c422382a41ce71ab5c709f7f984a6c2d065a48ff2710f6b16a47a73a57ec6677` (`0.4.0-rc.15`) |
 | Preflight image | `python:3.12-slim@sha256:2f17fc044b579bab302c2e8054d3a686e2cb9a83de48e70534b94cd8ebbe06a9` |
 
 The role templates in `configs/` already carry these values. The manifest is the source of truth: preflight
@@ -184,7 +184,7 @@ record that carries it names the `nox-kps` version in `release.noxKps`; check yo
 python3 -c 'import json; print(json.load(open("deployment.json"))["release"].get("noxKps"))'
 ```
 
-A version (`nox-kps` is versioned with the node release, for example `0.4.0-rc.14`) means the pinned image
+A version (`nox-kps` is versioned with the node release, for example `0.4.0-rc.15`) means the pinned image
 serves KPS. `nox-kps-preflight` checks this, together with `nox-kps.toml` and `config.toml`, every time the
 sidecar starts.
 
@@ -765,6 +765,10 @@ all three writable mounts report numeric owner `10001:10001` from the target ima
 
 `nox-kps` runs from the same `NOX_IMAGE` as the node, so `docker compose up -d` after a pin upgrades both. Keep
 the `nox-kps-identity` volume across upgrades and rollbacks: it holds the key behind your published KPS address.
+
+Moving from `0.4.0-rc.14` to `0.4.0-rc.15`: a security release with dependency updates only (RUSTSEC-2026-0649,
+RUSTSEC-2026-0650, RUSTSEC-2026-0626). Upgrade one node at a time; configuration files, wire formats and `db/nox.redb`
+stay as in rc.14, and rc.14 and rc.15 nodes interoperate. `nox-kps` picks up the same fixes from the new pin.
 
 Moving from `0.4.0-rc.13` to `0.4.0-rc.14`: upgrade one node at a time; rc.6 to rc.14 nodes interoperate, the wire
 formats are the same and rc.14 reads the rc.13 `db/nox.redb` as it is. Exits gain rate limits per destination host and
