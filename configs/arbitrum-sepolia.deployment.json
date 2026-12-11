@@ -5,9 +5,9 @@
     "startBlock": 312414608
   },
   "release": {
-    "noxImage": "ghcr.io/hisoka-io/nox@sha256:c422382a41ce71ab5c709f7f984a6c2d065a48ff2710f6b16a47a73a57ec6677",
+    "noxImage": "ghcr.io/hisoka-io/nox@sha256:93c22a3b0cddce4f7953f9d971683e66fcfca8486760427d8b07d088d672d7cd",
     "preflightImage": "python:3.12-slim@sha256:2f17fc044b579bab302c2e8054d3a686e2cb9a83de48e70534b94cd8ebbe06a9",
-    "noxKps": "0.4.0-rc.15"
+    "noxKps": "0.4.0-rc.16"
   },
   "contracts": {
     "noxRegistry": "0xF7BFf88A1412054a001Dc4b8aCBddAd6F9b26cB6",
