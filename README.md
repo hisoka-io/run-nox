@@ -31,7 +31,7 @@ mixnet.
 | `HowlPaymentAdapter` | `0xfC874B702F8D59B60B35582855505F4f60cE766D` |
 | SOKA (staking and fee asset, 18 decimals) | `0x0F69cf1c9F4FF72471701036dd789c934458e630` |
 | `chain_start_block` | `312414608` |
-| Nox image | `ghcr.io/hisoka-io/nox@sha256:c422382a41ce71ab5c709f7f984a6c2d065a48ff2710f6b16a47a73a57ec6677` (`0.4.0-rc.15`) |
+| Nox image | `ghcr.io/hisoka-io/nox@sha256:93c22a3b0cddce4f7953f9d971683e66fcfca8486760427d8b07d088d672d7cd` (`0.4.0-rc.16`) |
 | Preflight image | `python:3.12-slim@sha256:2f17fc044b579bab302c2e8054d3a686e2cb9a83de48e70534b94cd8ebbe06a9` |
 
 The role templates in `configs/` already carry these values. The manifest is the source of truth: preflight
@@ -184,7 +184,7 @@ record that carries it names the `nox-kps` version in `release.noxKps`; check yo
 python3 -c 'import json; print(json.load(open("deployment.json"))["release"].get("noxKps"))'
 ```
 
-A version (`nox-kps` is versioned with the node release, for example `0.4.0-rc.15`) means the pinned image
+A version (`nox-kps` is versioned with the node release, for example `0.4.0-rc.16`) means the pinned image
 serves KPS. `nox-kps-preflight` checks this, together with `nox-kps.toml` and `config.toml`, every time the
 sidecar starts.
 
@@ -765,6 +765,13 @@ all three writable mounts report numeric owner `10001:10001` from the target ima
 
 `nox-kps` runs from the same `NOX_IMAGE` as the node, so `docker compose up -d` after a pin upgrades both. Keep
 the `nox-kps-identity` volume across upgrades and rollbacks: it holds the key behind your published KPS address.
+
+Moving from `0.4.0-rc.15` to `0.4.0-rc.16`: upgrade one node at a time; configuration files, wire formats and
+`db/nox.redb` stay as in rc.15, and rc.14, rc.15 and rc.16 nodes interoperate across the move to libp2p 0.57.1. rc.16
+reads only `db/nox.redb`: a node still on rc.12 or earlier starts rc.13 or rc.14 once to import its sled database
+first, and the node names that step if it finds sled files. Exits count a request against the per-destination limit
+only after it passes the destination checks. The release clears RUSTSEC-2026-0534 to 0537, RUSTSEC-2025-0057 and
+RUSTSEC-2024-0384, and `nox-kps` moves with the same pin.
 
 Moving from `0.4.0-rc.14` to `0.4.0-rc.15`: a security release with dependency updates only (RUSTSEC-2026-0649,
 RUSTSEC-2026-0650, RUSTSEC-2026-0626). Upgrade one node at a time; configuration files, wire formats and `db/nox.redb`
